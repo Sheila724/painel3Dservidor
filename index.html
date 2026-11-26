@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raio-X de um servidor</title>
+<meta name="description" content="Um servidor 3D visto por dentro: o ar circulando, cada peça com a cor da sua temperatura e falhas para simular. Série Raio-X #2.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#081221">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="heat" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#081221"/>
+      <rect x="10" y="17" width="44" height="12" rx="3" fill="none" stroke="#e8f0f7" stroke-width="3"/>
+      <rect x="10" y="35" width="44" height="12" rx="3" fill="none" stroke="#e8f0f7" stroke-width="3"/>
+      <circle cx="46" cy="23" r="2.4" fill="#5fe0a2"/><circle cx="46" cy="41" r="2.4" fill="#ffc35c"/>
+      <path d="M16 23h16M16 41h16" stroke="#3fd5f5" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="serie">Série Raio-X · #2</p>
+      <h1>Raio-X de um servidor</h1>
+      <p class="lead">Um servidor visto por dentro, sem a tampa: o ar entra frio pela frente, passa pelas peças e sai quente por trás. Cada peça tem a cor da sua temperatura. Provoque uma falha e veja o que acontece.</p>
+    </div>
+  </div>
+  <span class="pill-modo" id="modo">Modo demo · dados simulados</span>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="film" aria-label="Servidor em 3D">
+      <div class="fhead">
+        <div class="views" id="vista"><span>Vista</span><button data-v="diagonal" aria-pressed="true">Diagonal</button><button data-v="topo" aria-pressed="false">De cima</button><button data-v="frente" aria-pressed="false">Frente</button></div>
+        <div class="acts">
+          <button id="tour" class="pri" aria-pressed="false">Tour automático</button>
+          <button class="tctl" id="tprev" hidden aria-label="Parada anterior">‹</button><span class="tctl pos" id="tourpos" hidden></span><button class="tctl" id="tnext" hidden aria-label="Próxima parada">›</button>
+          <button id="cabos" aria-pressed="true">Cabos</button><button id="explode" aria-pressed="false">Explodir peças</button><button id="pausa" aria-pressed="false">Pausar</button>
+        </div>
+      </div>
+      <svg id="cena" viewBox="0 0 1000 560" role="img" aria-label="Servidor 2U em 3D com o fluxo de ar e os cabos; arraste para girar ou use o tour automático"><g id="estatico"></g><g id="particulas"></g><g id="rotulos"></g></svg>
+      <div class="tourbar" id="tourbar"><i></i></div>
+      <p class="cap" id="cap"></p>
+      <div class="scale"><span>Ar</span><i></i><span class="n">22 °C</span><span class="n">34 °C</span><span class="n">46 °C</span><span class="dica">arraste para girar · passe o mouse numa peça</span></div>
+    </section>
+
+    <aside>
+      <section class="card estado" aria-live="polite">
+        <div class="vk">Estado do servidor</div>
+        <div class="vt" id="vt">—</div>
+        <p class="vr" id="vr"></p>
+        <div class="meta" id="meta"></div>
+      </section>
+      <section class="card" id="card-falhas">
+        <h2>Simular falha</h2>
+        <div class="falhas" id="falhas">
+          <button data-f="fan2" aria-pressed="false"><b>Ventoinha 2 parou</b><span>rolamento travado</span></button>
+          <button data-f="pasta" aria-pressed="false"><b>Pasta térmica seca</b><span>CPU 1</span></button>
+          <button data-f="disco" aria-pressed="false"><b>Disco 3 degradando</b><span>SMART + calor</span></button>
+          <button data-f="filtro" aria-pressed="false"><b>Entrada obstruída</b><span>poeira no filtro</span></button>
+          <button data-f="carga" aria-pressed="false"><b>Carga máxima</b><span>stress test</span></button>
+          <button id="restaura" class="rest"><b>Restaurar tudo</b><span>volta ao normal</span></button>
+        </div>
+        <p class="small">Dá para combinar falhas. A simulação roda 2× mais rápido que o tempo real.</p>
+      </section>
+      <section class="card">
+        <h2>Leituras</h2>
+        <div id="leit"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="band two">
+    <div>
+      <div class="bh"><h2>Temperaturas</h2><span class="glg"><i style="background:var(--g1)"></i>CPU 1 <i style="background:var(--g2)"></i>CPU 2 <i style="background:var(--g3)"></i>Saída de ar</span></div>
+      <div class="fig" id="graf"><svg></svg><div class="tip"></div></div>
+    </div>
+    <div>
+      <div class="bh"><h2>Eventos</h2><span class="small">mais recentes primeiro</span></div>
+      <ol class="eventos" id="eventos"></ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <details class="lig">
+      <summary>Ligar ao seu servidor de verdade</summary>
+      <p>No topo do <code>js/app.js</code>, troque <code>CONFIG.demo</code> para <code>false</code>. A página passa a ler <code>GET /api/servidor</code> a cada 5 s, no mesmo domínio em que for servida. O desenho espera 2 CPUs, 4 ventoinhas e 4 discos.</p>
+<pre>{
+  "entrada": 23.1, "saida": 31.4,
+  "cpus": [{"temp": 54, "carga": 33, "throttling": false}, {"temp": 52, "carga": 30}],
+  "ventoinhas": [5200, 5180, 5230, 5210],
+  "discos": [{"temp": 33, "smart": "ok"}, {"temp": 34, "smart": "ok"}, {"temp": 33, "smart": "atencao"}, {"temp": 34, "smart": "ok"}],
+  "memoria": 46, "rede": 44,
+  "fonte": {"temp": 40, "watts": 240}
+}</pre>
+      <p>De onde tirar cada valor num homelab: <code>sensors -j</code> (lm-sensors) para CPUs e ventoinhas, <code>smartctl -j -a /dev/sdX</code> para discos, <code>ipmitool sdr</code> para entrada, saída e fonte em servidores com IPMI, e a API do Proxmox (<code>/nodes/{node}/status</code>) para a carga. Tudo isso também pode vir do Zabbix.</p>
+    </details>
+  </section>
+</main>
+
+<footer><div class="wrap">Projeto pessoal de demonstração. As temperaturas vêm de um modelo térmico simplificado, feito para reagir de forma plausível às falhas, não para prever valores reais. Série Raio-X: <a href="https://sheila724.github.io/raio-x-email/">#1 Raio-X de um e-mail</a> · #2 Raio-X de um servidor.</div></footer>
+
+<script src="js/motor3d.js" defer></script>
+<script src="js/simulacao.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
