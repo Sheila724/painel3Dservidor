@@ -13,7 +13,7 @@ Série Raio-X · #2
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![SVG](https://img.shields.io/badge/3D-em%20SVG%20puro-081221)
+![SVG](https://img.shields.io/badge/SVG-FFB13B?logo=svg&logoColor=black)
 ![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-2ea44f)
 
 <img src="docs/tour.gif" width="720" alt="Tour automático: a câmera passa pelos discos, ventoinhas, CPUs, cabos e fonte do servidor">
