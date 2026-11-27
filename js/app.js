@@ -253,7 +253,7 @@ function vaiPara(i) {
   legenda(); marcaTour();
 }
 function iniciaTour() {
-  TOUR.ativo = true; $('#tour').setAttribute('aria-pressed', true); $('#tour').textContent = 'Parar tour';
+  TOUR.ativo = true; $('#btn-tour').setAttribute('aria-pressed', true); $('#btn-tour').textContent = 'Parar tour';
   document.querySelectorAll('.tctl').forEach(b => b.hidden = false);
   $('#explode').setAttribute('aria-pressed', false); $('#explode').textContent = 'Explodir peças';
   document.querySelectorAll('#vista button').forEach(b => b.setAttribute('aria-pressed', false));
@@ -262,7 +262,7 @@ function iniciaTour() {
 function paraTour(voltar = true) {
   if (!TOUR.ativo) return;
   TOUR.ativo = false; TOUR.destaque = null; Et = 0;
-  $('#tour').setAttribute('aria-pressed', false); $('#tour').textContent = 'Tour automático';
+  $('#btn-tour').setAttribute('aria-pressed', false); $('#btn-tour').textContent = 'Tour automático';
   document.querySelectorAll('.tctl').forEach(b => b.hidden = true);
   $('#tourbar i').style.width = '0';
   if (voltar) voa({ yaw: 38, pitch: 40, zoom: 1, foco: null }, 900); else { CAM.zoom = 1; CAM.w = 0; TR = null; }
@@ -521,7 +521,7 @@ $('#restaura').addEventListener('click', () => {
   evento('info', 'Simulação: tudo restaurado');
 });
 
-$('#tour').addEventListener('click', () => TOUR.ativo ? paraTour() : iniciaTour());
+$('#btn-tour').addEventListener('click', () => TOUR.ativo ? paraTour() : iniciaTour());
 $('#tprev').addEventListener('click', () => vaiPara(TOUR.i - 1));
 $('#tnext').addEventListener('click', () => vaiPara(TOUR.i + 1));
 $('#cabos').addEventListener('click', () => { st0.cabos = !st0.cabos; $('#cabos').setAttribute('aria-pressed', st0.cabos); agenda(); });
